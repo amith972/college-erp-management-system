@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    View Submissions
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📝 Assignments
+        </h1>
+
+        <p class="text-muted fs-5">
+            Select an assignment to view student submissions.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for assignment in assignments %}
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <span class="badge bg-success fs-6 mb-3">
+
+                        Due:
+                        {{ assignment["due_date"] }}
+
+                    </span>
+
+                    <h3 class="fw-bold mb-3">
+
+                        {{ assignment["title"] | title }}
+
+                    </h3>
+
+                    <p class="text-muted">
+
+                        View all student submissions, download uploaded files,
+                        and assign marks for this assignment.
+
+                    </p>
+
+                    <div class="d-grid mt-4">
+
+                        <a
+                            href="/view_submissions/{{ assignment['id'] }}"
+                            class="btn btn-primary btn-lg rounded-3">
+
+                            View Submissions
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if assignments|length == 0 %}
+
+    <div class="card border-0 shadow rounded-4 mt-5">
+
+        <div class="card-body text-center py-5">
+
+            <h3 class="fw-bold">
+
+                📂 No Assignments Yet
+
+            </h3>
+
+            <p class="text-muted">
+
+                Create an assignment first before viewing submissions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="text-center mt-5">
+
+        <a
+            href="/faculty/dashboard"
+            class="btn btn-outline-primary btn-lg rounded-3 px-5">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

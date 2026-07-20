@@ -1,0 +1,86 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Error {{ code }}
+{% endblock %}
+
+{% block main %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:85vh;">
+
+    <div class="card border-0 shadow-lg rounded-4 p-5 text-center"
+         style="max-width:650px; width:100%;">
+
+        <!-- Icon -->
+        <div class="mb-4">
+
+            <div class="rounded-circle bg-danger bg-opacity-10 d-inline-flex justify-content-center align-items-center"
+                 style="width:110px;height:110px;">
+
+                <span style="font-size:55px;">⚠️</span>
+
+            </div>
+
+        </div>
+
+        <!-- Error Code -->
+        <h1 class="display-1 fw-bold text-danger mb-2">
+
+            {{ code }}
+
+        </h1>
+
+        <!-- Heading -->
+        <h3 class="fw-bold mb-3">
+
+            Oops! Something went wrong.
+
+        </h3>
+
+        <!-- Message -->
+        <p class="lead text-secondary mb-4">
+
+            {{ message }}
+
+        </p>
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+
+            <button
+                onclick="history.back()"
+                class="btn btn-outline-primary btn-lg rounded-3 px-4">
+
+                ← Go Back
+
+            </button>
+
+            {% if session.get("user_id") %}
+
+                <a href="/"
+                   class="btn btn-primary btn-lg rounded-3 px-4">
+
+                    Dashboard
+
+                </a>
+
+            {% else %}
+
+                <a href="/login"
+                   class="btn btn-primary btn-lg rounded-3 px-4">
+
+                    Login
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

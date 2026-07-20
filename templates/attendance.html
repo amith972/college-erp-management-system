@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Your Attendance
+{% endblock %}
+
+{% block main %}
+
+    <table class="table table-striped table-hover text-center">
+        <thead>
+            <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Attendance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for course in courses %}
+
+                <tr>
+
+                    <td>
+                        {{ course["course_code"] | upper }}
+                    </td>
+
+                    <td>
+                        {{ course["course_name"] | title }}
+                    </td>
+                    <td>
+                        {{ attendance_percentages[course["course_id"]] }}%
+                    </td>
+                    <td>
+
+                        <a href="/view_attendance/{{ course['course_id'] }}" class="btn btn-primary">
+                            View Attendance
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+
+{% endblock %}

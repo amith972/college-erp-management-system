@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Manage Assignments
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📚 Manage Assignments
+        </h1>
+
+        <p class="text-muted fs-5">
+            Select one of your courses to view or manage assignments.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for course in courses %}
+
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <span class="badge bg-primary fs-6 mb-3">
+
+                        {{ course["course_code"] | upper }}
+
+                    </span>
+
+                    <h3 class="fw-bold mb-3">
+
+                        {{ course["course_name"] | title }}
+
+                    </h3>
+
+                    <p class="text-muted">
+
+                        View existing assignments, create new ones, and manage submissions for this course.
+
+                    </p>
+
+                    <div class="d-grid mt-4">
+
+                        <a
+                            href="/manage_assignments/{{ course['course_id'] }}"
+                            class="btn btn-primary btn-lg rounded-3">
+
+                            View Assignments
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <a
+            href="/faculty/dashboard"
+            class="btn btn-outline-primary btn-lg rounded-3 px-5">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

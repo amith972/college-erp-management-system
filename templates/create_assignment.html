@@ -1,0 +1,154 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Create Assignment
+{% endblock %}
+
+{% block main %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height:85vh;">
+
+    <div class="card border-0 shadow-lg rounded-4 p-5"
+         style="max-width:750px; width:100%;">
+
+        <!-- Heading -->
+
+        <div class="text-center mb-5">
+
+            <h1 class="fw-bold text-primary">
+                Create Assignment
+            </h1>
+
+            <p class="text-muted">
+                Publish a new assignment for your students.
+            </p>
+
+        </div>
+
+        <!-- Course Info -->
+
+        <div class="row text-center mb-4">
+
+            <div class="col-md-6 mb-3">
+
+                <div class="card border-0 bg-light rounded-4 shadow-sm">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Course
+                        </small>
+
+                        <h5 class="fw-bold mb-0">
+                            {{ course_name | title }}
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <div class="card border-0 bg-light rounded-4 shadow-sm">
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+                            Course Code
+                        </small>
+
+                        <h5 class="fw-bold mb-0">
+                            {{ course_code | upper }}
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <form action="/create_assignment/{{ course_id }}" method="post">
+
+            <!-- Assignment Title -->
+
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+
+                    Assignment Title
+
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control form-control-lg rounded-3"
+                    placeholder="e.g. Linked Lists Lab"
+                    autocomplete="off"
+                    autofocus
+                    required>
+
+            </div>
+
+            <!-- Description -->
+
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+
+                    Description
+
+                </label>
+
+                <textarea
+                    name="description"
+                    class="form-control rounded-3"
+                    rows="6"
+                    placeholder="Enter assignment description..."></textarea>
+
+            </div>
+
+            <!-- Due Date -->
+
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+
+                    Due Date
+
+                </label>
+
+                <input
+                    type="date"
+                    name="due_date"
+                    class="form-control form-control-lg rounded-3"
+                    required>
+
+            </div>
+
+            <!-- Button -->
+
+            <div class="d-grid">
+
+                <button
+                    class="btn btn-primary btn-lg rounded-3 fw-semibold"
+                    type="submit">
+
+                    Create Assignment
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

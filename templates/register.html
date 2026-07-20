@@ -1,0 +1,212 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 90vh;">
+
+    <div class="card border-0 shadow-lg rounded-4 p-5"
+         style="width: 100%; max-width: 600px;">
+
+        <!-- Heading -->
+        <div class="text-center mb-4">
+
+            <h1 class="fw-bold text-primary">
+                Create Account
+            </h1>
+
+            <p class="text-muted">
+                Register to access the ERP system
+            </p>
+
+        </div>
+
+        <!-- Form -->
+        <form action="/register" method="post">
+
+            <!-- Username -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Username
+                </label>
+
+                <input autocomplete="off"
+                       autofocus
+                       class="form-control form-control-lg rounded-3"
+                       name="username"
+                       placeholder="Enter username"
+                       type="text">
+
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Email
+                </label>
+
+                <input class="form-control form-control-lg rounded-3"
+                       name="email"
+                       placeholder="Enter email"
+                       type="text">
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Password
+                </label>
+
+                <input class="form-control form-control-lg rounded-3"
+                       name="password"
+                       placeholder="Enter password"
+                       type="password">
+
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Confirm Password
+                </label>
+
+                <input class="form-control form-control-lg rounded-3"
+                       name="confirmation"
+                       placeholder="Confirm password"
+                       type="password">
+
+            </div>
+
+            <!-- Full Name -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Full Name
+                </label>
+
+                <input class="form-control form-control-lg rounded-3"
+                       name="name"
+                       placeholder="Enter full name"
+                       type="text">
+
+            </div>
+
+            <!-- Role -->
+            <div class="mb-3">
+
+                <label class="form-label fw-semibold">
+                    Role
+                </label>
+
+                <select class="form-select form-select-lg rounded-3"
+                        name="role"
+                        id="role">
+
+                    <option disabled selected>
+                        Select Role
+                    </option>
+
+                    <option value="student">
+                        Student
+                    </option>
+
+                    <option value="faculty">
+                        Faculty
+                    </option>
+
+                    <option value="admin">
+                        Admin
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- USN -->
+            <div class="mb-3"
+                 id="usn-field"
+                 style="display: none;">
+
+                <label class="form-label fw-semibold">
+                    USN
+                </label>
+
+                <input autocomplete="off"
+                       class="form-control form-control-lg rounded-3"
+                       name="usn"
+                       placeholder="Enter USN"
+                       type="text">
+
+            </div>
+
+            <!-- Department -->
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Department
+                </label>
+
+                <input class="form-control form-control-lg rounded-3"
+                       name="department"
+                       placeholder="Enter department"
+                       type="text">
+
+            </div>
+
+            <!-- Button -->
+            <div class="d-grid">
+
+                <button class="btn btn-primary btn-lg rounded-3 fw-semibold"
+                        type="submit">
+
+                    Register
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Dynamic USN Field -->
+<script>
+
+    const roleSelect = document.getElementById("role");
+    const usnField = document.getElementById("usn-field");
+
+    function toggleUSNField() {
+
+        if (roleSelect.value === "student") {
+
+            usnField.style.display = "block";
+
+        }
+
+        else {
+
+            usnField.style.display = "none";
+
+        }
+
+    }
+
+    roleSelect.addEventListener("change", toggleUSNField);
+
+    // Run once when page loads
+    toggleUSNField();
+
+</script>
+
+{% endblock %}

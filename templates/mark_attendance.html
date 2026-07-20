@@ -1,0 +1,170 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Mark Attendance
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📋 Mark Attendance
+        </h1>
+
+        <p class="text-muted fs-5">
+            {{ course_name | title }}
+            ({{ course_code | upper }})
+        </p>
+
+        <span class="badge bg-primary fs-6">
+            {{ students|length }} Students Enrolled
+        </span>
+
+    </div>
+
+    <form action="/mark_attendance/{{ course_id }}" method="post">
+
+        <div class="row justify-content-center mb-4">
+
+            <div class="col-auto">
+
+                <input
+                    type="date"
+                    name="date"
+                    class="form-control form-control-lg"
+                    required>
+
+            </div>
+
+            <div class="col-auto">
+
+                <button
+                    type="button"
+                    class="btn btn-success btn-lg"
+                    onclick="markAllPresent()">
+
+                    ✓ Mark Everyone Present
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-body p-0">
+
+                <table class="table table-hover align-middle text-center mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>USN</th>
+                            <th>Student</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+
+                            <td>{{ student["usn"] }}</td>
+
+                            <td class="fw-semibold">
+
+                                {{ student["full_name"] | title }}
+
+                            </td>
+
+                            <td>
+
+                                <div class="btn-group" role="group">
+
+                                    <input
+                                        type="radio"
+                                        class="btn-check"
+                                        name="status_{{ student['id'] }}"
+                                        id="present{{ student['id'] }}"
+                                        value="present"
+                                        checked>
+
+                                    <label
+                                        class="btn btn-outline-success"
+                                        for="present{{ student['id'] }}">
+
+                                        Present
+
+                                    </label>
+
+                                    <input
+                                        type="radio"
+                                        class="btn-check"
+                                        name="status_{{ student['id'] }}"
+                                        id="absent{{ student['id'] }}"
+                                        value="absent">
+
+                                    <label
+                                        class="btn btn-outline-danger"
+                                        for="absent{{ student['id'] }}">
+
+                                        Absent
+
+                                    </label>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <button
+                class="btn btn-primary btn-lg px-5"
+                type="submit">
+
+                Save Attendance
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+function markAllPresent() {
+
+    document.querySelectorAll('input[value="present"]').forEach(radio => {
+
+        radio.checked = true;
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

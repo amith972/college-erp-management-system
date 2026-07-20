@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add Course
+{% endblock %}
+
+{% block main %}
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="min-height: 85vh;">
+
+    <div class="card border-0 shadow-lg rounded-4 p-5"
+         style="width: 100%; max-width: 600px;">
+
+        <!-- Heading -->
+        <div class="text-center mb-4">
+
+            <h1 class="fw-bold text-primary">
+                Add Course
+            </h1>
+
+            <p class="text-muted">
+                Create and assign a new course
+            </p>
+
+        </div>
+
+        <!-- Form -->
+        <form action="/add_course" method="post">
+
+            <!-- Course Name -->
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Course Name
+                </label>
+
+                <input autocomplete="off"
+                       autofocus
+                       class="form-control form-control-lg rounded-3"
+                       name="course"
+                       placeholder="Enter course name"
+                       type="text">
+
+            </div>
+
+            <!-- Course Code -->
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Course Code
+                </label>
+
+                <input autocomplete="off"
+                       class="form-control form-control-lg rounded-3"
+                       name="course_code"
+                       placeholder="Enter course code"
+                       type="text">
+
+            </div>
+
+            <!-- Faculty -->
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Assign Faculty
+                </label>
+
+                <select class="form-select form-select-lg rounded-3"
+                        name="teacher">
+
+                    <option disabled selected>
+                        Select Faculty
+                    </option>
+
+                    {% for teacher in faculty %}
+
+                        <option value="{{ teacher.id }}">
+
+                            {{ teacher.full_name | title }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Button -->
+            <div class="d-grid">
+
+                <button class="btn btn-primary btn-lg rounded-3 fw-semibold"
+                        type="submit">
+
+                    Add Course
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    My Marks
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📊 My Assignments
+        </h1>
+
+        <p class="text-muted fs-5">
+            View your graded assignments and submissions awaiting evaluation.
+        </p>
+
+    </div>
+
+    <!-- Graded Assignments -->
+
+    <div class="card border-0 shadow rounded-4 mb-5">
+
+        <div class="card-header bg-white border-0 pt-4">
+
+            <h3 class="fw-bold mb-0">
+                ✅ Graded Assignments
+            </h3>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle text-center mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Course</th>
+                        <th>Assignment</th>
+                        <th>Marks</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if graded %}
+
+                        {% for assignment in graded %}
+
+                        <tr>
+
+                            <td>{{ assignment["course_name"] | title }}</td>
+
+                            <td>{{ assignment["title"] | title }}</td>
+
+                            <td>
+
+                                {% if assignment["marks"] >= 80 %}
+
+                                    <span class="badge bg-success fs-6">
+                                        {{ assignment["marks"] }}/100
+                                    </span>
+
+                                {% elif assignment["marks"] >= 50 %}
+
+                                    <span class="badge bg-warning text-dark fs-6">
+                                        {{ assignment["marks"] }}/100
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger fs-6">
+                                        {{ assignment["marks"] }}/100
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="3" class="py-5 text-muted">
+
+                                No graded assignments yet.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Pending Evaluation -->
+
+    <div class="card border-0 shadow rounded-4">
+
+        <div class="card-header bg-white border-0 pt-4">
+
+            <h3 class="fw-bold mb-0">
+                ⏳ Assignments Pending Evaluation
+            </h3>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle text-center mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Submitted On</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if not_graded %}
+
+                        {% for assignment in not_graded %}
+
+                        <tr>
+
+                            <td>{{ assignment["course_name"] | title }}</td>
+
+                            <td>{{ assignment["due_date"] }}</td>
+
+                            <td>{{ assignment["submitted_at"][:10] }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="3" class="py-5 text-muted">
+
+                                🎉 All submitted assignments have been graded.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,313 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-4">
+
+    <!-- HERO SECTION -->
+    <div class="card border-0 shadow-lg rounded-4 mb-5 overflow-hidden">
+
+        <div class="card-body p-5 text-white"
+             style="
+             background: linear-gradient(135deg, #0d6efd, #6610f2);
+             ">
+
+            <h1 class="display-5 fw-bold mb-3">
+                Welcome, {{ admin_detail["full_name"] | title }}
+            </h1>
+
+            <p class="fs-5 opacity-75 mb-0">
+                Admin Dashboard
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN INFO + QUICK ACTIONS -->
+    <div class="row g-4">
+
+        <!-- ADMIN INFO -->
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Administrator Information
+                    </h3>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 fw-semibold text-muted">
+                            Email
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ admin_detail["email"] }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 fw-semibold text-muted">
+                            Department
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ admin_detail["department"] | upper }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Quick Actions
+                    </h3>
+
+                    <div class="d-grid gap-3">
+
+                        <form action="/add_course" method="get">
+
+                            <button class="btn btn-primary btn-lg rounded-3"
+                                    type="submit">
+
+                                Add Course
+
+                            </button>
+
+                        </form>
+
+                        <form action="/enroll_student" method="get">
+
+                            <button class="btn btn-dark btn-lg rounded-3"
+                                    type="submit">
+
+                                Enroll Student
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SYSTEM STATISTICS -->
+    <div class="row g-4 mt-3">
+
+        <!-- TOTAL USERS -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted fw-semibold">
+                        Total Users
+                    </h6>
+
+                    <h1 class="fw-bold text-primary">
+                        {{ total_users }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL STUDENTS -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted fw-semibold">
+                        Total Students
+                    </h6>
+
+                    <h1 class="fw-bold text-success">
+                        {{ details["students"] }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL FACULTY -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted fw-semibold">
+                        Total Faculty
+                    </h6>
+
+                    <h1 class="fw-bold text-dark">
+                        {{ details["faculty"] }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL ADMINS -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center h-100">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted fw-semibold">
+                        Total Admins
+                    </h6>
+
+                    <h1 class="fw-bold text-danger">
+                        {{ details["admins"] }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOTAL COURSES -->
+    <div class="row g-4 mt-1">
+
+        <div class="col-md-12">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center">
+
+                <div class="card-body p-4">
+
+                    <h6 class="text-muted fw-semibold">
+                        Total Courses
+                    </h6>
+
+                    <h1 class="fw-bold text-primary">
+                        {{ total_courses }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COURSE MANAGEMENT -->
+    <div class="card border-0 shadow-sm rounded-4 mt-5">
+
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">
+                Course Management
+            </h3>
+
+            {% if course_details %}
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Faculty
+                                </th>
+
+                                <th>
+                                    Course Name
+                                </th>
+
+                                <th>
+                                    Course Code
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for course in course_details %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ course["full_name"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ course["course_name"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ course["course_code"] }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-light border rounded-4">
+
+                    No courses available yet.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    View Submissions
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📝 Student Submissions
+        </h1>
+
+        <p class="text-muted fs-5">
+            Review submissions and assign marks.
+        </p>
+
+    </div>
+
+    <!-- Assignment Details -->
+
+    <div class="card border-0 shadow rounded-4 mb-5">
+
+        <div class="card-body p-4">
+
+            <span class="badge bg-primary fs-6 mb-3">
+                Assignment
+            </span>
+
+            <h2 class="fw-bold">
+
+                {{ assignment["title"] | title }}
+
+            </h2>
+
+            <p class="text-muted mt-3">
+
+                {{ assignment["description"] }}
+
+            </p>
+
+            <div class="alert alert-warning rounded-3 mt-4 mb-0">
+
+                <strong>📅 Due Date:</strong>
+
+                {{ assignment["due_date"] }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Table -->
+
+    <div class="card border-0 shadow rounded-4">
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle text-center mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Student</th>
+                        <th>USN</th>
+                        <th>Submitted On</th>
+                        <th>Download</th>
+                        <th>Marks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for submission in submissions %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+
+                            {{ submission["full_name"] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ submission["usn"] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ submission["submitted_at"][:10] }}
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/download/{{ submission['id'] }}"
+                                class="btn btn-outline-primary rounded-3">
+
+                                ⬇ Download
+
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            {% if submission["marks"] is not none %}
+
+                                <span class="badge bg-success fs-6">
+
+                                    {{ submission["marks"] }}/100
+
+                                </span>
+
+                                <br><br>
+
+                                <a
+                                    href="/add_marks/{{ submission['id'] }}"
+                                    class="btn btn-outline-success btn-sm rounded-3">
+
+                                    Edit Marks
+
+                                </a>
+
+                            {% else %}
+
+                                <span class="badge bg-danger fs-6">
+
+                                    Not Graded
+
+                                </span>
+
+                                <br><br>
+
+                                <a
+                                    href="/add_marks/{{ submission['id'] }}"
+                                    class="btn btn-primary btn-sm rounded-3">
+
+                                    Add Marks
+
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    {% if submissions|length == 0 %}
+
+                    <tr>
+
+                        <td colspan="5" class="py-5 text-muted">
+
+                            No students have submitted this assignment yet.
+
+                        </td>
+
+                    </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="text-center mt-5">
+
+        <a
+            href="/faculty/dashboard"
+            class="btn btn-outline-primary btn-lg rounded-3 px-5">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

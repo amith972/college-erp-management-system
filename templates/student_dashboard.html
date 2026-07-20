@@ -1,0 +1,200 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-4">
+
+    <!-- HERO SECTION -->
+    <div class="card border-0 shadow-lg rounded-4 mb-5 overflow-hidden">
+
+        <div class="card-body p-5 text-white"
+             style="
+             background: linear-gradient(135deg, #0d6efd, #6610f2);
+             ">
+
+            <h1 class="display-5 fw-bold mb-3">
+                Welcome, {{ detail_student["full_name"] | title }}
+            </h1>
+
+            <p class="fs-5 opacity-75 mb-0">
+                Student Dashboard
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN SECTION -->
+    <div class="row g-4">
+
+        <!-- STUDENT INFO -->
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Student Information
+                    </h3>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 fw-semibold text-muted">
+                            USN
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ detail_student["usn"] | upper }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 fw-semibold text-muted">
+                            Email
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ detail_student["email"] }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-4 fw-semibold text-muted">
+                            Department
+                        </div>
+
+                        <div class="col-md-8">
+                            {{ detail_student["department"] | upper }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Quick Actions
+                    </h3>
+
+                    <div class="d-grid gap-3">
+
+                        <form action="/view_attendance" method="get">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg rounded-3">
+
+                                View Attendance
+
+                            </button>
+
+                        </form>
+
+                        <form action="/assignments" method="get">
+
+                            <button type="submit"
+                                    class="btn btn-dark btn-lg rounded-3">
+
+                                View Assignments
+
+                            </button>
+
+                        </form>
+
+                        <form action="/view_marks" method="get">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg rounded-3">
+
+                                View Marks
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COURSES SECTION -->
+    <div class="card border-0 shadow-sm rounded-4 mt-5">
+
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4">
+                Registered Courses
+            </h3>
+
+            {% if detail_courses %}
+
+                <div class="row g-4">
+
+                    {% for course in detail_courses %}
+
+                        <div class="col-md-6 col-lg-4">
+
+                            <div class="card border-0 bg-light rounded-4 h-100">
+
+                                <div class="card-body">
+
+                                    <h5 class="fw-bold text-primary">
+                                        {{ course["course_name"] }}
+                                    </h5>
+
+                                    <span class="badge bg-primary-subtle text-primary">
+
+                                        Active Course
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-light border rounded-4">
+
+                    No registered courses found.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Enroll Student
+{% endblock %}
+
+{% block main %}
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+
+        <div class="card border-0 shadow-lg rounded-4 p-5" style="width: 100%; max-width: 600px;">
+
+        <!-- Heading -->
+            <div class="text-center mb-4">
+
+                <h1 class="fw-bold text-primary">
+                    Enroll Student
+                </h1>
+
+                <p class="text-muted">
+                    Register a student for a course
+                </p>
+
+            </div>
+
+        <!-- Form -->
+            <form action="/enroll_student" method="post">
+
+            <!-- Course Selection -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Select Course
+                    </label>
+
+                    <select class="form-select form-select-lg rounded-3" name="course_id" required>
+
+                        <option disabled selected value="">
+                            Choose a Course
+                        </option>
+
+                        {% for course in courses %}
+
+                            <option value="{{ course.course_id }}">
+
+                                {{ course.course_name | title }}
+                                ({{ course.course_code }})
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            <!-- Student USN -->
+            <!-- Form -->
+                <form action="/enroll_student" method="post">
+
+                <!-- Course Selection -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-semibold">
+                            Select Student USN
+                        </label>
+
+                        <select class="form-select form-select-lg rounded-3" name="student_usn" required>
+
+                            <option disabled selected value="">
+                                Choose a USN
+                            </option>
+
+                            {% for student in students %}
+
+                                <option value="{{ student.usn }}">
+
+                                    {{ student.full_name | title }}
+                                    ({{ student.usn }})
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                <!-- Button -->
+                    <div class="d-grid">
+
+                        <button class="btn btn-primary btn-lg rounded-3 fw-semibold" type="submit">
+
+                            Enroll Student
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Assignments
+{% endblock %}
+
+{% block main %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+
+    <div class="mb-5">
+
+        <h1 class="fw-bold">
+            📚 My Assignments
+        </h1>
+
+        <p class="text-muted fs-5">
+            You currently have
+            <strong>{{ assignments|length }}</strong>
+            assignment{{ '' if assignments|length == 1 else 's' }}.
+        </p>
+
+    </div>
+
+    {% if assignments %}
+
+        {% for assignment in assignments %}
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <!-- Top Row -->
+
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+
+                    <div>
+
+                        <span class="badge bg-primary fs-6 mb-3">
+
+                            {{ assignment["course_name"] | title }}
+
+                        </span>
+
+                        <h3 class="fw-bold mb-2">
+
+                            {{ assignment["title"] | title }}
+
+                        </h3>
+
+                    </div>
+
+                    {% if assignment["submission_id"] %}
+
+                        <span class="badge bg-success fs-6">
+
+                            ✓ Submitted
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark fs-6">
+
+                            Pending
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Description -->
+
+                <p class="text-muted fs-5 mt-3">
+
+                    {{ assignment["description"] }}
+
+                </p>
+
+                <hr>
+
+                <!-- Bottom Row -->
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <div>
+
+                        <strong>📅 Due Date:</strong>
+
+                        {{ assignment["due_date"] }}
+
+                    </div>
+
+                    <a href="/submit/{{ assignment['id'] }}"
+                       class="btn {% if assignment['submission_id'] %}btn-outline-primary{% else %}btn-primary{% endif %} btn-lg rounded-3">
+
+                        {% if assignment["submission_id"] %}
+
+                            Resubmit Assignment
+
+                        {% else %}
+
+                            Submit Assignment
+
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-body text-center py-5">
+
+                <h3 class="fw-bold">
+
+                    🎉 You're all caught up!
+
+                </h3>
+
+                <p class="text-muted">
+
+                    No assignments have been posted yet.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
